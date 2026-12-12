@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTFL v4.0.1 Practice (original questions)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2330;--mu:#667;--bd:#dde1e8;--ac:#2f5fd0;--ok:#1a8a4a;--no:#c43030;--okb:#e6f5ec;--nob:#fbeaea}
+[data-t=dark]{--bg:#12151c;--card:#1b2029;--tx:#e6e9f0;--mu:#9aa3b5;--bd:#2c3340;--ac:#6d93f5;--ok:#4cc784;--no:#f07272;--okb:#14301f;--nob:#3a1b1b}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
+aside{width:310px;background:var(--card);border-right:1px solid var(--bd);overflow:auto;height:100vh;position:sticky;top:0;padding:12px}
+main{flex:1;padding:22px;max-width:900px}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;cursor:pointer}
+button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}
+.sub{display:block;width:100%;text-align:left;border:0;border-radius:6px;padding:6px 8px;font-size:13px}.sub:hover{background:var(--bg)}
+.ch{font-weight:600;cursor:pointer;padding:8px 4px;display:flex;justify-content:space-between}
+.mu{color:var(--mu);font-size:12px}.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 12px}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--nob);border-color:var(--no)}
+.tag{font-size:12px;border:1px solid var(--bd);border-radius:10px;padding:1px 8px;margin-right:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.n{font-size:26px;font-weight:700}
+@media(max-width:800px){body{display:block}aside{width:auto;height:auto;position:static;max-height:45vh}}
+</style></head><body>
+<aside><b>CTFL v4.0.1 Practice</b><div class="mu">Original practice questions, not ISTQB exam questions</div>
+<input id="q" placeholder="Search questions, topics, LO…" style="width:100%;margin:8px 0">
+<div><button onclick="home()">Dashboard</button> <button onclick="setup()">Practice setup</button> <button onclick="mock()">Mock exam</button> <button onclick="cov()">Coverage</button> <button onclick="th()">Theme</button></div>
+<div id="tree"></div>
+<div style="margin-top:12px"><button onclick="exp()">Export</button> <button onclick="document.getElementById('f').click()">Import</button> <button onclick="rst()">Reset</button>
+<input id="f" type="file" accept=".json" hidden onchange="imp(this.files[0])"></div>
+<p class="mu">Progress is saved in this browser on this device. Use Export to move it elsewhere.</p></aside>
+<main id="m"></main>
+<script type="text/plain" id="bank">
+#1.1.1|K1|E|FL-1.1.1
+Which of the following is a typical test objective?
++Causing failures and finding defects
+-Fixing the defects that are found
+-Replacing the need for requirements reviews
+-Proving that the test object contains no defects
+E:Causing failures and finding defects is a listed test objective. Fixing defects is debugging, a non-testing activity.
+#1.1.2|K2|M|FL-1.1.2
+A tester sees a failure in the mobile app. A developer reproduces it, locates the defect and fixes it. Which activity is the developer performing?
++Debugging
+-Confirmation testing
+-Regression testing
+-Test analysis
+E:Debugging reproduces failures, diagnoses the defect and fixes it. Confirmation testing then checks the fix.
+#1.2.2|K1|E|FL-1.2.2
+Which statement correctly relates testing to quality assurance (QA)?
++Testing is product-oriented and corrective; QA is process-oriented and preventive
+-QA is product-oriented and corrective; testing is process-oriented and preventive
+-Testing and QA are identical activities
+-QA is performed only by the test team
+E:QA focuses on implementing and improving processes and is everyone's responsibility on a project.
+#1.2.3|K2|M|FL-1.2.3
+In the correct causal chain, which comes first?
++A human error (mistake)
+-A failure
+-A defect found in operation
+-A root cause analysis report
+E:Humans make errors, which produce defects, which may result in failures. A root cause is the fundamental reason behind the error.
+#1.3|K2|M|FL-1.3.1
+Most failures found in a property inspection app come from two of its twenty modules. Which principle does this illustrate?
++Defects cluster together
+-Tests wear out
+-Exhaustive testing is impossible
+-Absence-of-defects fallacy
+E:A small number of components usually contain most defects. This is an illustration of the Pareto principle.
+#1.3|K2|D|FL-1.3.1
+All specified requirements were tested and all defects fixed, yet users reject the system as it does not meet their needs. Which principle applies?
++Absence-of-defects fallacy
+-Testing shows the presence, not the absence, of defects
+-Early testing saves time and money
+-Testing is context dependent
+E:Verification alone cannot ensure success; validation against users' needs is also required.
+#1.4.1|K2|M|FL-1.4.1
+Which test activity answers the question "how to test?"
++Test design
+-Test analysis
+-Test monitoring
+-Test completion
+E:Test analysis answers "what to test?", test design answers "how to test?".
+#1.4.4|K2|M|FL-1.4.4
+Which benefit does traceability between test cases and requirements provide?
++It allows verification that requirements are covered by test cases
+-It guarantees that all defects have been found
+-It removes the need for test execution
+-It replaces the test plan
+E:Traceability supports coverage evaluation, impact analysis of changes, and audits.
+#1.5.3|K2|M|FL-1.5.3
+Which is a drawback of independence of testing?
++Independent testers may be isolated from the development team
+-Independent testers share the author's cognitive biases
+-Developers can no longer find defects
+-It makes defect detection less effective
+E:Drawbacks include isolation, developers losing their sense of responsibility for quality, and testers seen as a bottleneck.
+#2.1.3|K1|E|FL-2.1.3
+Which is an example of a test-first approach to development?
++Test-driven development (TDD)
+-Waterfall model
+-Big-bang integration
+-Retirement testing
+E:TDD, ATDD and BDD define tests before the code is written.
+#2.1.5|K2|M|FL-2.1.5
+Which is a good practice for "shift left"?
++Reviewing specifications from the testers' perspective as soon as drafts exist
+-Postponing non-functional testing until the system is complete
+-Skipping testing later in the SDLC
+-Writing test cases after the release
+E:Shift left means testing earlier, but later testing must not be neglected.
+#2.2.1|K2|M|FL-2.2.1
+Which test level focuses on the interfaces and interactions between components?
++Component integration testing
+-Component testing
+-System testing
+-Acceptance testing
+E:Component testing tests components in isolation; component integration testing targets their interfaces and interactions.
+#2.2.3|K2|M|FL-2.2.3
+After a defect fix, a tester re-runs the previously failed test. What is this?
++Confirmation testing
+-Regression testing
+-Maintenance testing
+-Static analysis
+E:Confirmation testing checks that the original defect was fixed. Regression testing looks for adverse side effects.
+#2.3|K2|M|FL-2.3.1
+Which is a trigger for maintenance testing?
++Migration of the application to a new platform
+-Completion of the test plan
+-A new test tool being purchased
+-Writing a retrospective
+E:Triggers are modifications, upgrades/migrations of the environment, and retirement.
+#3.1.1|K1|E|FL-3.1.1
+Which work product can be examined by static testing?
++A requirements specification
+-Only executable code
+-Only the running system
+-Only third-party executables that must not be analysed
+E:Almost any work product that can be read and understood can be reviewed.
+#3.1.3|K2|M|FL-3.1.3
+Which defect is easier to find by static testing than by dynamic testing?
++Unreachable code
+-Slow response under load
+-Memory behaviour at runtime
+-Network timeouts
+E:Static testing finds defects directly, including those on rarely executed or unreachable paths.
+#3.2.3|K1|M|FL-3.2.3
+In an inspection, who may NOT act as review leader or scribe?
++The author
+-The moderator
+-The manager
+-A reviewer
+E:In inspections, the author cannot be review leader or scribe.
+#3.2.4|K2|M|FL-3.2.4
+Which review type is led by the author?
++Walkthrough
+-Technical review
+-Inspection
+-Informal review (moderator-led)
+E:Walkthroughs are led by the author; technical reviews are led by a moderator.
+#4.1|K2|E|FL-4.1.1
+Which technique derives tests from specified behaviour without reference to internal structure?
++Black-box technique
+-White-box technique
+-Statement testing
+-Error guessing
+E:Black-box (specification-based) tests stay valid if the implementation changes but behaviour does not.
+#4.2.1|K3|M|FL-4.2.1
+A form accepts ages 18 to 65 inclusive. How many equivalence partitions (valid and invalid) exist for age?
++3
+-2
+-4
+-5
+E:Below 18 (invalid), 18-65 (valid), above 65 (invalid).
+#4.2.2|K3|M|FL-4.2.2
+Valid age is 18 to 65 inclusive. Which test values achieve 100% 2-value BVA?
++17, 18, 65, 66
+-18, 65
+-17, 18, 19, 64, 65, 66
+-0, 18, 65, 100
+E:2-value BVA uses each boundary and its closest neighbour in the adjacent partition. The 3-value version adds 19 and 64 style neighbours.
+#4.2.3|K3|M|FL-4.2.3
+A limited-entry decision table has 3 Boolean conditions and no infeasible combinations. How many columns does the full table have?
++8
+-3
+-6
+-9
+E:2 to the power 3 = 8 combinations. Coverage items are the feasible columns.
+#4.2.4|K3|M|FL-4.2.4
+Which guarantees full all-states coverage?
++Full valid transitions coverage
+-Nothing, since they are independent
+-Testing one invalid transition
+-Testing every event once
+E:Valid transitions coverage guarantees all states coverage; the converse is false.
+#4.3.2|K2|M|FL-4.3.2
+Which statement about branch and statement coverage is correct?
++100% branch coverage guarantees 100% statement coverage
+-100% statement coverage guarantees 100% branch coverage
+-They are equivalent
+-Neither relates to the other
+E:Branch coverage subsumes statement coverage, but not vice versa.
+#4.4.2|K2|M|FL-4.4.2
+Which is true of exploratory testing?
++Tests are designed, executed and evaluated simultaneously while learning about the test object
+-Tests are fully scripted before execution
+-It cannot be time-boxed
+-It never uses other techniques
+E:Session-based exploratory testing uses a time box and a test charter, followed by a debriefing.
+#4.5.1|K2|M|FL-4.5.1
+What are the "3 C's" of a user story?
++Card, Conversation, Confirmation
+-Code, Coverage, Completion
+-Context, Criteria, Closure
+-Create, Commit, Check
+E:Confirmation is the acceptance criteria.
+#5.1.4|K3|M|FL-5.1.4
+Optimistic 10, most likely 16, pessimistic 40 person-hours. What is the three-point estimate E=(a+4m+b)/6?
++19
+-22
+-16
+-26
+E:(10 + 64 + 40) / 6 = 19.
+#5.1.4|K3|M|FL-5.1.4
+Past projects had a development-to-test effort ratio of 4:1. Development is estimated at 500 person-days. What is the estimated test effort (estimation based on ratios)?
++125 person-days
+-2000 person-days
+-100 person-days
+-250 person-days
+E:500 x 1/4 = 125.
+#5.2.1|K1|E|FL-5.2.1
+Which two factors determine risk level?
++Risk likelihood and risk impact
+-Cost and schedule
+-Severity and priority
+-Coverage and effort
+E:Likelihood is the probability of occurrence; impact is the consequence.
+#5.2.2|K2|M|FL-5.2.2
+Which is a product risk?
++Inadequate response time of an API
+-Delay in delivery of work products
+-Shortage of testing staff
+-Supplier bankruptcy
+E:The others are project risks (organisational, people, supplier).
+#5.3.2|K2|M|FL-5.3.2
+Which is typically content of a test completion report but NOT of a regular progress report?
++Lessons learned and unmitigated risks
+-Testing period
+-Planned testing for the next period
+-Impediments and workarounds
+E:Completion reports summarise a finished activity and occur once.
+#5.4|K2|M|FL-5.4.1
+What does configuration management ensure for testware?
++Items are uniquely identified, version controlled and traceable
+-All defects are fixed
+-Tests are automated
+-Risks are eliminated
+E:An approved item becomes a baseline changed only via formal change control.
+#5.5|K3|M|FL-5.5.1
+Which pair of fields in a defect report indicates the degree of impact and the urgency to fix?
++Severity and priority
+-Status and reference
+-Title and identifier
+-Context and environment
+E:Defect reports include severity (degree of impact) and priority to fix.
+#6.1|K2|E|FL-6.1.1
+Which tool type supports CI/CD pipelines and automated builds?
++DevOps tool
+-Static testing tool
+-Test design tool
+-Collaboration tool
+E:DevOps tools support the delivery pipeline, workflow tracking, automated builds and CI/CD.
+#6.2|K1|E|FL-6.2.1
+Which is a potential risk of test automation?
++Unrealistic expectations about the benefits of a tool
+-Reduced repetitive manual work
+-More objective coverage measurement
+-Faster feedback
+E:The others are benefits.
+#1.5.1|K2|M|FL-1.5.1
+A tester wants a defect report to be read as constructive rather than as criticism of the author. Which generic skill is most directly applied?
++Good communication skills
+-Domain knowledge
+-Technical knowledge of test tools
+-Methodical attention to detail
+E:Testers are often bearers of bad news, so defects and failures should be communicated constructively.
+D:The other skills help find or understand defects but do not address how bad news is conveyed.
+#1.5.2|K1|E|FL-1.5.2
+Which is an advantage of the whole team approach?
++It improves team dynamics, communication and collaboration
+-It removes all need for independent testing in every context
+-It makes the test team solely responsible for quality
+-It requires team members to work in separate locations
+E:Everyone is responsible for quality and team members share a workspace, although safety-critical contexts may still need high independence.
+#2.1.4|K2|M|FL-2.1.4
+Which is a testing benefit of DevOps?
++Fast feedback on whether changes adversely affect existing code
+-Manual testing from the user's perspective is no longer needed
+-Test automation requires no extra resources
+-No CI/CD tools need to be maintained
+E:Automated pipelines give fast feedback and reduce regression risk, but they must be built and maintained and manual testing is still needed.
+#2.2.2|K2|M|FL-2.2.2
+Checking that a search function returns results within 2 seconds is an example of which test type?
++Non-functional testing
+-Functional testing
+-Confirmation testing
+-Maintenance testing
+E:Non-functional testing evaluates how well the system behaves, here performance efficiency.
+D:Functional testing checks what the function does, not how well it performs.
+#2.3|K2|M|FL-2.3.1
+What does the scope of maintenance testing typically depend on?
++The degree of risk of the change, the size of the existing system and the size of the change
+-The number of test tools available
+-The age of the development team
+-The number of users who reported the issue
+E:Impact analysis helps to decide the extent of regression testing.
+#4.1|K2|M|FL-4.1.1
+Why are experience-based techniques considered complementary to black-box and white-box techniques?
++They can detect defects that the other techniques may miss
+-They require no tester skill
+-They are derived from the code structure only
+-They can only be applied after the design is complete
+E:Their effectiveness depends heavily on tester skills and knowledge.
+#4.3.1|K2|M|FL-4.3.1
+A function has 20 executable statements. The test cases execute 17 of them. What is the statement coverage?
++85%
+-17%
+-15%
+-95%
+E:17 / 20 = 85%.
+#4.3.2|K2|D|FL-4.3.2
+For "if (x > 0) { y = 1 }" (no else) a single test with x = 5 is run. Which statement is correct?
++100% statement coverage is achieved but branch coverage is not 100%
+-100% branch coverage is achieved
+-Statement coverage is below 100%
+-Neither coverage measure is affected by the decision
+E:All statements run, but the false outcome of the decision was never exercised.
+D:Branch coverage needs both decision outcomes, so one test with x > 0 cannot reach 100%.
+#4.3.3|K2|M|FL-4.3.3
+Which is a weakness of white-box testing?
++It may not detect defects of omission when a requirement was never implemented
+-It ignores the implementation
+-It cannot be used in static testing
+-It cannot measure code coverage
+E:White-box techniques look at what exists in the code, not at what is missing.
+#4.4.1|K2|M|FL-4.4.1
+On which knowledge is error guessing based?
++The types of errors developers tend to make and failures seen in similar applications
+-Partitions of the input data
+-Coverage of a control flow graph
+-Given/When/Then acceptance criteria
+E:Fault attacks implement error guessing with a list of likely errors, defects and failures.
+#4.4.3|K2|M|FL-4.4.3
+Which item should NOT be included in a test checklist?
++An item that can be checked automatically
+-An item phrased as a question
+-An item referring to a quality characteristic
+-An item that can be checked separately and directly
+E:Checklists should not contain items checkable automatically, items better suited as entry or exit criteria, or items that are too general.
+#4.5.2|K2|M|FL-4.5.2
+Acceptance criteria written as Given/When/Then belong to which format?
++Scenario-oriented
+-Rule-oriented
+-Tabulated input-output mapping
+-Defect-oriented
+E:The two common formats are scenario-oriented (e.g. BDD) and rule-oriented (e.g. bullet lists or tables).
+#4.5.3|K3|M|FL-4.5.3
+In ATDD, what is the first step?
++A specification workshop analysing the user story and its acceptance criteria
+-Automating the regression suite
+-Writing the production code
+-Executing the acceptance tests
+E:Test cases are created prior to implementing the user story and are based on the acceptance criteria.
+#5.1.3|K2|M|FL-5.1.3
+Which statement compares entry and exit criteria correctly?
++Entry criteria are preconditions for starting an activity; exit criteria define what must be achieved to declare it complete
+-Entry criteria declare an activity complete; exit criteria are preconditions for starting it
+-Both are the same list used at the same time
+-They are only used in sequential SDLC models
+E:In Agile they are often called Definition of Ready and Definition of Done.
+#5.1.6|K1|E|FL-5.1.6
+In the test pyramid, which layer typically contains the most tests?
++The bottom layer of small, isolated, fast tests
+-The top layer of end-to-end tests
+-The layer of manual exploratory tests
+-All layers contain equal numbers
+E:Higher layers have lower isolation and longer execution time, so fewer tests are needed there.
+#5.1.7|K2|M|FL-5.1.7
+In the testing quadrants, where do exploratory testing, usability testing and UAT belong?
++Q3: business facing, critique the product
+-Q1: technology facing, support the team
+-Q2: business facing, support the team
+-Q4: technology facing, critique the product
+E:Q3 tests are user-oriented and often manual.
+#5.3.1|K1|E|FL-5.3.1
+Which is a defect metric?
++Defect density
+-Number of test cases run
+-Residual risk level
+-Requirements coverage
+E:The others are test progress, risk and coverage metrics.
+#5.4|K2|M|FL-5.4.1
+What happens to a configuration item that is approved for testing?
++It becomes a baseline that can be changed only through formal change control
+-It is deleted from version control
+-It may be edited freely by anyone
+-It is excluded from traceability
+E:A previous baseline can be restored to reproduce earlier test results.
+#5.5|K3|M|FL-5.5.1
+Which content of a defect report most directly enables the developer to reproduce the failure?
++Test steps, expected results and actual results
+-The planned release date
+-The name of the developer who will fix it
+-The test manager's opinion of the author
+E:Reports include a description enabling reproduction, with logs or screenshots where relevant.
+#6.1|K2|M|FL-6.1.1
+How is a spreadsheet used to track test cases classified?
++As a test tool in the context of testing
+-It is not a tool because it is general purpose
+-Only as a static testing tool
+-Only as a DevOps tool
+E:Any tool that assists in testing can be a test tool.
+#6.2|K1|M|FL-6.2.1
+Which is a potential benefit of test automation?
++Reduced repetitive manual work and more consistent execution
+-Guaranteed tool success without maintenance effort
+-No dependency on tool vendors
+-No need for human critical thinking
+E:The other options are risks or false assumptions.
+#3.1.2|K2|M|FL-3.1.2
+Which statement correctly distinguishes static testing from dynamic testing?
++Static testing finds defects in work products without executing them, while dynamic testing needs the software to be executed
+-Static testing requires the code under test to be executed in a test environment ## Static testing never executes the test object; that is what separates it from dynamic testing.
+-Dynamic testing can only be performed on requirements documents ## Dynamic testing executes software; requirements documents are examined by static testing.
+-Static testing finds failures while dynamic testing finds only defects ## It is the other way round: dynamic testing shows failures, static testing finds defects directly.
+E:Static testing examines work products such as requirements or code without running them; dynamic testing runs the software and observes failures.
+#3.1.3|K2|M|FL-3.1.3
+A review of the API specification reveals that two endpoints define contradictory error codes for the same situation. Which defect category is this?
++An inconsistency in the specification found by static testing
+-A performance failure found by dynamic testing ## No code was executed and no response time was measured.
+-A memory leak found by running the service for hours ## A memory leak is observed at run time, not in a document review.
+-An intermittent crash after a UI event sequence ## A crash is a failure seen during execution.
+E:Requirements and design defects such as contradictions are typical findings of static testing, and finding them before coding makes them cheaper to fix.
+#3.1.2|K2|D|FL-3.1.2
+Why is a defect found in a requirements review usually cheaper to correct than the same defect found in system testing?
++Fewer work products depend on the faulty requirement and no code, test cases or rework built on it must be changed
+-Reviews fix defects automatically ## Reviews find defects; the author still has to correct the work product.
+-System testing is never allowed to report requirement defects ## System testing can report them, but they are discovered later and at higher cost.
+-Requirements defects cannot occur in code ## They often do propagate into design, code and tests, which is why early detection saves effort.
+E:Static testing supports early detection, so less downstream work is affected by the correction.
+#3.2.1|K1|E|FL-3.2.1
+Which is a benefit of early and frequent stakeholder feedback?
++Misunderstandings about requirements are communicated early, avoiding costly rework
+-It removes the need for any later testing ## Feedback improves quality but does not replace testing.
+-It guarantees that no defects remain ## Testing and feedback can never guarantee zero defects.
+-It allows the team to skip requirement changes ## Early feedback typically helps the team handle changes better, not skip them.
+E:Early feedback helps to avoid requirements misunderstandings and to focus on the most important features.
+#3.2.2|K2|M|FL-3.2.2
+Which review activity has each reviewer examine the work product alone and note anomalies?
++Individual review
+-Review initiation ## In initiation reviewers are given access and the objectives are explained.
+-Communication and analysis ## This is where anomalies are discussed and their status decided.
+-Fixing and reporting ## This is where the author fixes defects and defect reports are created.
+E:The activities are planning, review initiation, individual review, communication and analysis, and fixing and reporting.
+#3.2.5|K1|M|FL-3.2.5
+Which is a success factor for reviews?
++Participants have adequate time and reviews are small enough to stay focused
+-Reviews are used to evaluate the performance of the author ## Reviews should not be used to evaluate people; this undermines participation.
+-Only one very large review covers the whole system ## Large work products should be split into smaller reviews.
+-Management attends to mark individuals' errors ## This creates a negative atmosphere and is not a success factor.
+E:Success factors include clear objectives, suitable review type, appropriate time and a positive atmosphere.
+#6.1|K2|M|FL-6.1.1
+A tool sends API requests automatically and compares the responses with expected results. Which category is it?
++A test execution tool
+-A test management tool ## It would organise test cases, plans and results rather than run requests.
+-A static testing tool ## It would analyse code or documents without running anything.
+-A collaboration tool ## It supports communication, not automated execution.
+E:Test execution tools run tests and compare actual to expected results.
+#6.1|K2|M|FL-6.1.1
+Which tool finds coding-standard violations without running the program?
++A static testing tool
+-A test execution tool ## Execution tools run the program.
+-A performance testing tool ## It generates load on running software.
+-A defect management tool ## It records and tracks defects.
+E:Static testing tools analyse code or other work products without executing them.
+#6.1|K2|E|FL-6.1.1
+Which tool reports how much of the code was exercised by a test run?
++A coverage tool
+-A test management tool ## It manages testware, not code execution measurement.
+-A DevOps tool ## It supports delivery pipelines.
+-A test design tool ## It helps derive test cases or data.
+E:Coverage tools are used together with test execution to measure structural coverage.
+#6.2|K1|M|FL-6.2.1
+Which is a risk of introducing test automation?
++The effort needed to maintain test scripts may be underestimated
+-Execution of repetitive tests becomes faster ## That is a benefit.
+-Test results become more consistent ## That is a benefit.
+-Coverage can be measured more objectively ## That is a benefit.
+E:Risks include underestimating effort, unrealistic expectations and poor tool-vendor support.
+#6.2|K1|M|FL-6.2.1
+A team must re-run 2,000 regression checks after every nightly build. Which automation benefit applies most directly?
++Faster feedback on each build with far less repetitive manual effort
+-A guarantee that every regression defect is detected ## No tool can guarantee detection of all defects.
+-Scripts that need no updates when the UI changes ## Scripts must be maintained as the test object changes.
+-Removal of the need for any exploratory testing ## Exploratory testing still adds value that automation cannot replace.
+E:Automating repetitive regression checks reduces manual effort and speeds up feedback, a listed benefit of test automation.
+#6.2|K1|D|FL-6.2.1
+A team depends entirely on one open-source tool whose maintainers stop supporting it. Which risk is this?
++Dependency on a tool whose supplier may stop supporting it
+-Reduced repetitive manual work ## That is a benefit.
+-Faster test feedback ## That is a benefit.
+-Greater test consistency ## That is a benefit.
+E:Risks include the vendor going out of business, retiring the tool or providing poor support.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 10 through 18 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++9, 12, 19
+-10, 12, 18 ## All values are accepted.
+-8, 9, 19 ## No accepted value is included.
+-9, 19, 20 ## No accepted value is included.
+E:9 is below the range, 12 is accepted, and 19 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 10 to 18 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++9, 10, 18, 19
+-10, 11, 17, 18 ## Misses both invalid neighbors.
+-8, 10, 18, 20 ## Uses nonadjacent invalid values.
+-9, 11, 17, 19 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 9, 10, 18, 19.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 1 has 5 disjoint equivalence partitions. A suite exercises 3 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++60.0%
+-80.0% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-40.0% ## Undercounts the distinct partitions exercised.
+E:Coverage is 3/5 × 100 = 60.0%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 13 to 22 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++11, 12, 13, 14, 21, 22, 23, 24
+-12, 13, 22, 23 ## Only covers the four boundary values.
+-12, 13, 14, 21, 22, 23 ## Omits the outer neighbors of the invalid boundaries.
+-11, 12, 13, 22, 23, 24 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 12, 13, 22, 23; their immediate neighbors produce eight distinct values.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 16 through 26 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++15, 18, 27
+-16, 18, 26 ## All values are accepted.
+-14, 15, 27 ## No accepted value is included.
+-15, 27, 28 ## No accepted value is included.
+E:15 is below the range, 18 is accepted, and 27 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 16 to 26 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++15, 16, 26, 27
+-16, 17, 25, 26 ## Misses both invalid neighbors.
+-14, 16, 26, 28 ## Uses nonadjacent invalid values.
+-15, 17, 25, 27 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 15, 16, 26, 27.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 3 has 7 disjoint equivalence partitions. A suite exercises 5 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++71.4%
+-85.7% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-57.1% ## Undercounts the distinct partitions exercised.
+E:Coverage is 5/7 × 100 = 71.4%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 19 to 30 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++17, 18, 19, 20, 29, 30, 31, 32
+-18, 19, 30, 31 ## Only covers the four boundary values.
+-18, 19, 20, 29, 30, 31 ## Omits the outer neighbors of the invalid boundaries.
+-17, 18, 19, 30, 31, 32 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 18, 19, 30, 31; their immediate neighbors produce eight distinct values.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 22 through 34 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++21, 24, 35
+-22, 24, 34 ## All values are accepted.
+-20, 21, 35 ## No accepted value is included.
+-21, 35, 36 ## No accepted value is included.
+E:21 is below the range, 24 is accepted, and 35 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 22 to 34 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++21, 22, 34, 35
+-22, 23, 33, 34 ## Misses both invalid neighbors.
+-20, 22, 34, 36 ## Uses nonadjacent invalid values.
+-21, 23, 33, 35 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 21, 22, 34, 35.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 5 has 5 disjoint equivalence partitions. A suite exercises 3 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++60.0%
+-80.0% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-40.0% ## Undercounts the distinct partitions exercised.
+E:Coverage is 3/5 × 100 = 60.0%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 25 to 33 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++23, 24, 25, 26, 32, 33, 34, 35
+-24, 25, 33, 34 ## Only covers the four boundary values.
+-24, 25, 26, 32, 33, 34 ## Omits the outer neighbors of the invalid boundaries.
+-23, 24, 25, 33, 34, 35 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 24, 25, 33, 34; their immediate neighbors produce eight distinct values.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 28 through 37 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++27, 30, 38
+-28, 30, 37 ## All values are accepted.
+-26, 27, 38 ## No accepted value is included.
+-27, 38, 39 ## No accepted value is included.
+E:27 is below the range, 30 is accepted, and 38 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 28 to 37 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++27, 28, 37, 38
+-28, 29, 36, 37 ## Misses both invalid neighbors.
+-26, 28, 37, 39 ## Uses nonadjacent invalid values.
+-27, 29, 36, 38 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 27, 28, 37, 38.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 7 has 7 disjoint equivalence partitions. A suite exercises 5 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++71.4%
+-85.7% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-57.1% ## Undercounts the distinct partitions exercised.
+E:Coverage is 5/7 × 100 = 71.4%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 31 to 41 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++29, 30, 31, 32, 40, 41, 42, 43
+-30, 31, 41, 42 ## Only covers the four boundary values.
+-30, 31, 32, 40, 41, 42 ## Omits the outer neighbors of the invalid boundaries.
+-29, 30, 31, 41, 42, 43 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 30, 31, 41, 42; their immediate neighbors produce eight distinct values.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 34 through 45 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++33, 36, 46
+-34, 36, 45 ## All values are accepted.
+-32, 33, 46 ## No accepted value is included.
+-33, 46, 47 ## No accepted value is included.
+E:33 is below the range, 36 is accepted, and 46 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 34 to 45 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++33, 34, 45, 46
+-34, 35, 44, 45 ## Misses both invalid neighbors.
+-32, 34, 45, 47 ## Uses nonadjacent invalid values.
+-33, 35, 44, 46 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 33, 34, 45, 46.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 9 has 5 disjoint equivalence partitions. A suite exercises 3 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++60.0%
+-80.0% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-40.0% ## Undercounts the distinct partitions exercised.
+E:Coverage is 3/5 × 100 = 60.0%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 37 to 49 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++35, 36, 37, 38, 48, 49, 50, 51
+-36, 37, 49, 50 ## Only covers the four boundary values.
+-36, 37, 38, 48, 49, 50 ## Omits the outer neighbors of the invalid boundaries.
+-35, 36, 37, 49, 50, 51 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 36, 37, 49, 50; their immediate neighbors produce eight distinct values.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 40 through 48 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++39, 42, 49
+-40, 42, 48 ## All values are accepted.
+-38, 39, 49 ## No accepted value is included.
+-39, 49, 50 ## No accepted value is included.
+E:39 is below the range, 42 is accepted, and 49 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 40 to 48 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++39, 40, 48, 49
+-40, 41, 47, 48 ## Misses both invalid neighbors.
+-38, 40, 48, 50 ## Uses nonadjacent invalid values.
+-39, 41, 47, 49 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 39, 40, 48, 49.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 11 has 7 disjoint equivalence partitions. A suite exercises 5 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++71.4%
+-85.7% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-57.1% ## Undercounts the distinct partitions exercised.
+E:Coverage is 5/7 × 100 = 71.4%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 43 to 52 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++41, 42, 43, 44, 51, 52, 53, 54
+-42, 43, 52, 53 ## Only covers the four boundary values.
+-42, 43, 44, 51, 52, 53 ## Omits the outer neighbors of the invalid boundaries.
+-41, 42, 43, 52, 53, 54 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 42, 43, 52, 53; their immediate neighbors produce eight distinct values.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 46 through 56 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++45, 48, 57
+-46, 48, 56 ## All values are accepted.
+-44, 45, 57 ## No accepted value is included.
+-45, 57, 58 ## No accepted value is included.
+E:45 is below the range, 48 is accepted, and 57 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 46 to 56 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++45, 46, 56, 57
+-46, 47, 55, 56 ## Misses both invalid neighbors.
+-44, 46, 56, 58 ## Uses nonadjacent invalid values.
+-45, 47, 55, 57 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 45, 46, 56, 57.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 13 has 5 disjoint equivalence partitions. A suite exercises 3 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++60.0%
+-80.0% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-40.0% ## Undercounts the distinct partitions exercised.
+E:Coverage is 3/5 × 100 = 60.0%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 49 to 60 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++47, 48, 49, 50, 59, 60, 61, 62
+-48, 49, 60, 61 ## Only covers the four boundary values.
+-48, 49, 50, 59, 60, 61 ## Omits the outer neighbors of the invalid boundaries.
+-47, 48, 49, 60, 61, 62 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 48, 49, 60, 61; their immediate neighbors produce eight distinct values.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 52 through 64 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++51, 54, 65
+-52, 54, 64 ## All values are accepted.
+-50, 51, 65 ## No accepted value is included.
+-51, 65, 66 ## No accepted value is included.
+E:51 is below the range, 54 is accepted, and 65 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 52 to 64 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++51, 52, 64, 65
+-52, 53, 63, 64 ## Misses both invalid neighbors.
+-50, 52, 64, 66 ## Uses nonadjacent invalid values.
+-51, 53, 63, 65 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 51, 52, 64, 65.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 15 has 7 disjoint equivalence partitions. A suite exercises 5 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++71.4%
+-85.7% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-57.1% ## Undercounts the distinct partitions exercised.
+E:Coverage is 5/7 × 100 = 71.4%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 55 to 63 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++53, 54, 55, 56, 62, 63, 64, 65
+-54, 55, 63, 64 ## Only covers the four boundary values.
+-54, 55, 56, 62, 63, 64 ## Omits the outer neighbors of the invalid boundaries.
+-53, 54, 55, 63, 64, 65 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 54, 55, 63, 64; their immediate neighbors produce eight distinct values.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 58 through 67 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++57, 60, 68
+-58, 60, 67 ## All values are accepted.
+-56, 57, 68 ## No accepted value is included.
+-57, 68, 69 ## No accepted value is included.
+E:57 is below the range, 60 is accepted, and 68 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 58 to 67 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++57, 58, 67, 68
+-58, 59, 66, 67 ## Misses both invalid neighbors.
+-56, 58, 67, 69 ## Uses nonadjacent invalid values.
+-57, 59, 66, 68 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 57, 58, 67, 68.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 17 has 5 disjoint equivalence partitions. A suite exercises 3 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++60.0%
+-80.0% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-40.0% ## Undercounts the distinct partitions exercised.
+E:Coverage is 3/5 × 100 = 60.0%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 61 to 71 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++59, 60, 61, 62, 70, 71, 72, 73
+-60, 61, 71, 72 ## Only covers the four boundary values.
+-60, 61, 62, 70, 71, 72 ## Omits the outer neighbors of the invalid boundaries.
+-59, 60, 61, 71, 72, 73 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 60, 61, 71, 72; their immediate neighbors produce eight distinct values.
+#4.2.1|K3|M|FL-4.2.1
+A booking field accepts whole numbers 64 through 75 inclusive. Which set covers all three equivalence partitions (below, accepted, above)?
++63, 66, 76
+-64, 66, 75 ## All values are accepted.
+-62, 63, 76 ## No accepted value is included.
+-63, 76, 77 ## No accepted value is included.
+E:63 is below the range, 66 is accepted, and 76 is above it.
+#4.2.2|K3|M|FL-4.2.2
+An integer quantity is valid from 64 to 75 inclusive. Which set achieves full 2-value boundary coverage at the two validity transitions?
++63, 64, 75, 76
+-64, 65, 74, 75 ## Misses both invalid neighbors.
+-62, 64, 75, 77 ## Uses nonadjacent invalid values.
+-63, 65, 74, 76 ## Misses both valid boundary values.
+E:The adjacent values on each side of the transitions are 63, 64, 75, 76.
+#4.2.1|K3|M|FL-4.2.1
+A test model for product 19 has 7 disjoint equivalence partitions. A suite exercises 5 distinct partitions, repeating one of them twice. What is the partition coverage, rounded to one decimal place?
++71.4%
+-85.7% ## Counts a repeated partition as new.
+-100.0% ## Two partitions remain untested.
+-57.1% ## Undercounts the distinct partitions exercised.
+E:Coverage is 5/7 × 100 = 71.4%. Repetitions do not increase distinct coverage.
+#4.2.2|K3|M|FL-4.2.2
+An integer input accepts 67 to 79 inclusive. For 3-value BVA, include each boundary value of both neighboring partitions and its immediate neighbors. Which set is complete?
++65, 66, 67, 68, 78, 79, 80, 81
+-66, 67, 79, 80 ## Only covers the four boundary values.
+-66, 67, 68, 78, 79, 80 ## Omits the outer neighbors of the invalid boundaries.
+-65, 66, 67, 79, 80, 81 ## Omits the inner neighbors of the valid boundaries.
+E:The four boundary values are 66, 67, 79, 80; their immediate neighbors produce eight distinct values.
+#1.1.1|K1|M|FL-1.1.1
+Which objective is served when a tester checks a contractually required audit log?
++Verifying contractual compliance
+-Diagnosing the code defect ## Diagnosing the code defect is not the activity or concept described. Testing can establish whether contractual requirements are met.
+-Implementing the audit log ## Implementing the audit log is not the activity or concept described. Testing can establish whether contractual requirements are met.
+-Estimating developer salaries ## Estimating developer salaries is not the activity or concept described. Testing can establish whether contractual requirements are met.
+E:Testing can establish whether contractual requirements are met.
+#1.1.1|K1|M|FL-1.1.1
+What is a typical purpose of communicating test results to a release board?
++Supporting an informed release decision
+-Guaranteeing defect-free operation ## Guaranteeing defect-free operation is not the activity or concept described. Test results provide evidence for stakeholder decisions.
+-Replacing all acceptance criteria ## Replacing all acceptance criteria is not the activity or concept described. Test results provide evidence for stakeholder decisions.
+-Removing the need for risk assessment ## Removing the need for risk assessment is not the activity or concept described. Test results provide evidence for stakeholder decisions.
+E:Test results provide evidence for stakeholder decisions.
+#1.1.2|K2|M|FL-1.1.2
+A test reveals a crash. An engineer traces it to a null reference and changes the code. Which activity is the engineer performing?
++Debugging
+-Test execution ## Test execution is not the activity or concept described. Diagnosis and removal of the cause belong to debugging.
+-Test planning ## Test planning is not the activity or concept described. Diagnosis and removal of the cause belong to debugging.
+-Test monitoring ## Test monitoring is not the activity or concept described. Diagnosis and removal of the cause belong to debugging.
+E:Diagnosis and removal of the cause belong to debugging.
+#1.1.2|K2|M|FL-1.1.2
+A reviewer identifies an incorrect formula in a specification without executing software. What is the next debugging task?
++Remove the identified defect
+-Reproduce a runtime failure ## Reproduce a runtime failure is not the activity or concept described. Static testing directly identifies defects; reproduction is unnecessary.
+-Measure branch coverage ## Measure branch coverage is not the activity or concept described. Static testing directly identifies defects; reproduction is unnecessary.
+-Run a performance test ## Run a performance test is not the activity or concept described. Static testing directly identifies defects; reproduction is unnecessary.
+E:Static testing directly identifies defects; reproduction is unnecessary.
+#1.2.2|K1|M|FL-1.2.2
+Which activity is primarily preventive and process-oriented?
++Improving the development review process
+-Executing a failing test ## Executing a failing test is not the activity or concept described. QA focuses on improving processes to prevent defects.
+-Recording an observed failure ## Recording an observed failure is not the activity or concept described. QA focuses on improving processes to prevent defects.
+-Checking a product against requirements ## Checking a product against requirements is not the activity or concept described. QA focuses on improving processes to prevent defects.
+E:QA focuses on improving processes to prevent defects.
+#1.2.3|K2|M|FL-1.2.3
+A developer misunderstands a tax rule and writes the wrong formula. Which is the error?
++The misunderstanding
+-The incorrect formula ## The incorrect formula is not the activity or concept described. The human mistake is an error; the formula is a defect, the total a failure, and training may be a root cause.
+-The wrong invoice total ## The wrong invoice total is not the activity or concept described. The human mistake is an error; the formula is a defect, the total a failure, and training may be a root cause.
+-The absence of training ## The absence of training is not the activity or concept described. The human mistake is an error; the formula is a defect, the total a failure, and training may be a root cause.
+E:The human mistake is an error; the formula is a defect, the total a failure, and training may be a root cause.
+#1.2.3|K2|M|FL-1.2.3
+A system produces an incorrect invoice total when a particular discount is applied. What is the observed incorrect total?
++Failure
+-Root cause ## Root cause is not the activity or concept described. A failure is observable incorrect behavior during operation.
+-Error ## Error is not the activity or concept described. A failure is observable incorrect behavior during operation.
+-Defect ## Defect is not the activity or concept described. A failure is observable incorrect behavior during operation.
+E:A failure is observable incorrect behavior during operation.
+#1.3.1|K2|M|FL-1.3.1
+All 200 tests pass. Which conclusion is justified?
++No failures were observed in those tests
+-The software contains no defects ## The software contains no defects is not the activity or concept described. Passing tests cannot establish absence of defects.
+-All possible inputs were tested ## All possible inputs were tested is not the activity or concept described. Passing tests cannot establish absence of defects.
+-The product meets every user need ## The product meets every user need is not the activity or concept described. Passing tests cannot establish absence of defects.
+E:Passing tests cannot establish absence of defects.
+#1.3.1|K2|M|FL-1.3.1
+Most failures originate in two modules. Which principle supports concentrating additional testing there?
++Defects cluster together
+-Tests wear out ## Tests wear out is not the activity or concept described. Defects often concentrate in a small proportion of components.
+-Absence-of-defects fallacy ## Absence-of-defects fallacy is not the activity or concept described. Defects often concentrate in a small proportion of components.
+-Early testing saves time and money ## Early testing saves time and money is not the activity or concept described. Defects often concentrate in a small proportion of components.
+E:Defects often concentrate in a small proportion of components.
+#1.3.1|K2|M|FL-1.3.1
+A regression suite rarely discovers new defects after months of unchanged execution. What should the team consider?
++Add or modify tests and data
+-Stop all regression testing ## Stop all regression testing is not the activity or concept described. Tests wear out for new defect discovery, although repetition remains useful for regression.
+-Assume all defects are fixed ## Assume all defects are fixed is not the activity or concept described. Tests wear out for new defect discovery, although repetition remains useful for regression.
+-Remove risk analysis ## Remove risk analysis is not the activity or concept described. Tests wear out for new defect discovery, although repetition remains useful for regression.
+E:Tests wear out for new defect discovery, although repetition remains useful for regression.
+#1.3.1|K2|M|FL-1.3.1
+A product meets its written requirements but customers cannot accomplish their tasks. Which principle is illustrated?
++Absence-of-defects fallacy
+-Defect clustering ## Defect clustering is not the activity or concept described. Verification alone does not ensure user needs are satisfied.
+-Exhaustive testing is impossible ## Exhaustive testing is impossible is not the activity or concept described. Verification alone does not ensure user needs are satisfied.
+-Tests wear out ## Tests wear out is not the activity or concept described. Verification alone does not ensure user needs are satisfied.
+E:Verification alone does not ensure user needs are satisfied.
+#1.4.1|K2|M|FL-1.4.1
+A tester identifies and prioritizes testable conditions from requirements. Which activity is this?
++Test analysis
+-Test execution ## Test execution is not the activity or concept described. Analysis determines what to test.
+-Test completion ## Test completion is not the activity or concept described. Analysis determines what to test.
+-Test implementation ## Test implementation is not the activity or concept described. Analysis determines what to test.
+E:Analysis determines what to test.
+#1.4.1|K2|M|FL-1.4.1
+A tester turns conditions into test cases and specifies data requirements. Which activity is this?
++Test design
+-Test monitoring ## Test monitoring is not the activity or concept described. Design determines how to test.
+-Test completion ## Test completion is not the activity or concept described. Design determines how to test.
+-Test execution ## Test execution is not the activity or concept described. Design determines how to test.
+E:Design determines how to test.
+#1.4.1|K2|M|FL-1.4.1
+A team assembles scripts into suites and prepares the environment. Which activity is this?
++Test implementation
+-Test analysis ## Test analysis is not the activity or concept described. Implementation prepares testware and environment for execution.
+-Test completion ## Test completion is not the activity or concept described. Implementation prepares testware and environment for execution.
+-Test control ## Test control is not the activity or concept described. Implementation prepares testware and environment for execution.
+E:Implementation prepares testware and environment for execution.
+#1.4.3|K2|M|FL-1.4.3
+Which work product is typically produced by test execution?
++Test log
+-Risk register ## Risk register is not the activity or concept described. Execution records actual results in test logs.
+-Test charter ## Test charter is not the activity or concept described. Execution records actual results in test logs.
+-Test completion report ## Test completion report is not the activity or concept described. Execution records actual results in test logs.
+E:Execution records actual results in test logs.
+#1.4.4|K2|M|FL-1.4.4
+A requirement changes. Which practice most directly helps identify affected tests?
++Traceability between requirements and test cases
+-Randomizing execution order ## Randomizing execution order is not the activity or concept described. Traceability enables impact analysis.
+-Increasing the number of testers ## Increasing the number of testers is not the activity or concept described. Traceability enables impact analysis.
+-Deleting old test results ## Deleting old test results is not the activity or concept described. Traceability enables impact analysis.
+E:Traceability enables impact analysis.
+#1.4.5|K2|M|FL-1.4.5
+Which task is mainly associated with the test management role?
++Monitoring progress against the plan
+-Designing a boundary test case ## Designing a boundary test case is not the activity or concept described. Management focuses on planning, monitoring, control and completion.
+-Preparing test input data ## Preparing test input data is not the activity or concept described. Management focuses on planning, monitoring, control and completion.
+-Executing a component test ## Executing a component test is not the activity or concept described. Management focuses on planning, monitoring, control and completion.
+E:Management focuses on planning, monitoring, control and completion.
+#1.5.2|K1|M|FL-1.5.2
+Which is a benefit of the whole team approach?
++Sharing quality responsibility and skills
+-Assigning quality solely to testers ## Assigning quality solely to testers is not the activity or concept described. The approach leverages skills and shared responsibility.
+-Eliminating communication with developers ## Eliminating communication with developers is not the activity or concept described. The approach leverages skills and shared responsibility.
+-Prohibiting business representatives from testing ## Prohibiting business representatives from testing is not the activity or concept described. The approach leverages skills and shared responsibility.
+E:The approach leverages skills and shared responsibility.
+#1.5.3|K2|M|FL-1.5.3
+Why may an independent tester discover defects missed by the author?
++Different perspectives and cognitive biases
+-Guaranteed complete knowledge of the code ## Guaranteed complete knowledge of the code is not the activity or concept described. Independence provides a different perspective, not a guarantee.
+-No need to understand requirements ## No need to understand requirements is not the activity or concept described. Independence provides a different perspective, not a guarantee.
+-Automatic elimination of all defects ## Automatic elimination of all defects is not the activity or concept described. Independence provides a different perspective, not a guarantee.
+E:Independence provides a different perspective, not a guarantee.
+#2.2.3|K2|M|FL-2.2.3
+After a login fix, a tester checks whether checkout still works. What is the purpose?
++Regression testing
+-Confirmation testing ## Confirmation testing is not the activity or concept described. Regression testing looks for unintended effects of changes.
+-Static analysis ## Static analysis is not the activity or concept described. Regression testing looks for unintended effects of changes.
+-Acceptance criteria writing ## Acceptance criteria writing is not the activity or concept described. Regression testing looks for unintended effects of changes.
+E:Regression testing looks for unintended effects of changes.
+#3.1.3|K2|M|FL-3.1.3
+Which activity can directly detect a defect without executing the test object?
++Reviewing source code
+-Running a load test ## Running a load test is not the activity or concept described. Static testing examines work products without execution.
+-Executing a system test ## Executing a system test is not the activity or concept described. Static testing examines work products without execution.
+-Replaying a failed transaction ## Replaying a failed transaction is not the activity or concept described. Static testing examines work products without execution.
+E:Static testing examines work products without execution.
+#5.4.1|K2|M|FL-5.4.1
+A tester needs to reproduce a failure using the exact build and test data used last week. What supports this?
++Configuration management
+-Exploratory testing ## Exploratory testing is not the activity or concept described. Configuration management identifies and controls versions of work products.
+-Risk acceptance ## Risk acceptance is not the activity or concept described. Configuration management identifies and controls versions of work products.
+-Test case prioritization ## Test case prioritization is not the activity or concept described. Configuration management identifies and controls versions of work products.
+E:Configuration management identifies and controls versions of work products.
+#6.2.1|K1|M|FL-6.2.1
+Which is a risk of test automation?
++Underestimating maintenance effort
+-More repeatable execution ## More repeatable execution is not the activity or concept described. Automated tests require maintenance; the other options are potential benefits.
+-Faster feedback ## Faster feedback is not the activity or concept described. Automated tests require maintenance; the other options are potential benefits.
+-Reduced repetitive manual effort ## Reduced repetitive manual effort is not the activity or concept described. Automated tests require maintenance; the other options are potential benefits.
+E:Automated tests require maintenance; the other options are potential benefits.
+</script>
+<script>
+const CH=[[1,"Fundamentals of Testing",[["1.1","What is Testing?"],["1.2","Why is Testing Necessary?"],["1.3","Testing Principles"],["1.4","Test Activities, Testware and Test Roles"],["1.5","Essential Skills and Good Practices in Testing"]]],[2,"Testing Throughout the Software Development Lifecycle",[["2.1","Testing in the Context of an SDLC"],["2.2","Test Levels and Test Types"],["2.3","Maintenance Testing"]]],[3,"Static Testing",[["3.1","Static Testing Basics"],["3.2","Feedback and Review Process"]]],[4,"Test Analysis and Design",[["4.1","Test Techniques Overview"],["4.2","Black-Box Test Techniques"],["4.3","White-Box Test Techniques"],["4.4","Experience-based Test Techniques"],["4.5","Collaboration-based Test Approaches"]]],[5,"Managing the Test Activities",[["5.1","Test Planning"],["5.2","Risk Management"],["5.3","Test Monitoring, Test Control and Test Completion"],["5.4","Configuration Management"],["5.5","Defect Management"]]],[6,"Test Tools",[["6.1","Tool Support for Testing"],["6.2","Benefits and Risks of Test Automation"]]]];
+const KEY="ctfl401_progress",DIF={E:"Easy",M:"Medium",D:"Difficult"};
+const secOf=t=>t.split(".").slice(0,2).join(".");
+const Q=document.getElementById("bank").textContent.trim().split(/\n(?=#)/).map((b,i)=>{const L=b.split("\n"),h=L[0].slice(1).split("|");
+ const o=L.filter(l=>/^[+-]/.test(l)).map(l=>({t:l.slice(1).split(" ## ")[0],w:l.split(" ## ")[1]||"",c:l[0]=="+"}));
+ const r=(i*7+3)%4,s=o.map((x,k)=>o[(k+r)%4]); // deterministic rotation spreads the correct position
+ return{id:"Q"+String(i+1).padStart(3,"0"),topic:h[0],sec:secOf(h[0]),k:h[1],df:DIF[h[2]],lo:h[3],q:L.slice(1).find(l=>!/^[+-]|^E:|^D:/.test(l)),o:s,e:L.find(l=>l.startsWith("E:")).slice(2),d:(L.find(l=>l.startsWith("D:"))||"D:").slice(2)}});
+let S={v:1,ans:{},bm:{},saved:null,theme:"light",log:[],mock:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){console.warn("load failed",e)}
+function save(){S.saved=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert("Could not save progress (storage blocked?). Use Export.")}}
+document.documentElement.dataset.t=S.theme;
+const $=id=>document.getElementById(id),st=id=>S.ans[id],att=q=>(st(q.id)||{}).n||0;
+function th(){S.theme=S.theme=="dark"?"light":"dark";document.documentElement.dataset.t=S.theme;save()}
+function sec(n){const qs=Q.filter(q=>q.sec==n),a=qs.filter(q=>st(q.id)),c=a.filter(q=>st(q.id).ok);return{qs,a:a.length,c:c.length,acc:a.length?Math.round(100*c.length/a.length):0}}
+function tree(){$("tree").innerHTML=CH.map(([n,t,ss])=>{const all=ss.map(s=>sec(s[0]));const tot=all.reduce((x,y)=>x+y.qs.length,0),at=all.reduce((x,y)=>x+y.a,0);
+ return`<details open><summary class="ch"><span>Ch ${n} – ${t}</span><span class="mu">${at}/${tot}</span></summary><div class="bar"><i style="width:${tot?100*at/tot:0}%"></i></div>`+ss.map(([c,tt],i)=>{const s=all[i];
+ return`<button class="sub" onclick="practice('${c}')">${c} ${tt}<br><span class="mu">${s.qs.length} Q · ${s.a} done · ${s.acc}% ${s.qs.length&&s.a==s.qs.length?"· ✔ complete":s.qs.length?"":"· no questions yet"}</span></button>`}).join("")+"</details>"}).join("")}
+function home(){const a=Q.filter(q=>st(q.id)),c=a.filter(q=>st(q.id).ok),b=Q.filter(q=>S.bm[q.id]);
+ $("m").innerHTML=`<h2>Dashboard</h2><div class="grid">${[["Questions",Q.length],["Attempted",a.length],["Correct",c.length],["Incorrect",a.length-c.length],["Accuracy",(a.length?Math.round(100*c.length/a.length):0)+"%"],["Unanswered",Q.length-a.length],["Bookmarked",b.length],["Chapters done",CH.filter(c=>c[2].every(s=>{const z=sec(s[0]);return z.qs.length&&z.a==z.qs.length})).length]].map(x=>`<div class="card"><div class="mu">${x[0]}</div><div class="n">${x[1]}</div></div>`).join("")}</div>
+ <div class="card"><b>Chapter progress</b>${CH.map(([n,t,ss])=>{const z=ss.map(s=>sec(s[0])),T=z.reduce((x,y)=>x+y.qs.length,0),A=z.reduce((x,y)=>x+y.a,0);return`<div style="margin:8px 0">Ch ${n} ${t} <span class="mu">${A}/${T}</span><div class="bar"><i style="width:${T?100*A/T:0}%"></i></div></div>`}).join("")}</div>
+ <div class="card"><b>Recent activity</b>${(S.log||[]).slice(-8).reverse().map(l=>`<div class="mu">${l}</div>`).join("")||'<div class="mu">None yet</div>'}</div>
+ <div class="card"><b>Mock exams</b> (kept separate from practice)${S.mock.map((r,ix)=>`<div><a href="#" onclick="rs(S.mock[${ix}]);return false">${new Date(r.t).toLocaleString()} – ${r.sc}/${r.n} (${r.pct}%) ${r.pass?"pass":"fail"}</a></div>`).join("")||'<div class="mu">None yet</div>'}</div><p class="mu">Last saved: ${S.saved?new Date(S.saved).toLocaleString():"never"}. Questions are original practice items based on the CTFL v4.0.1 syllabus; they are not real exam questions.</p>
+ <button onclick="run(Q.filter(q=>S.bm[q.id]),'Bookmarked')">Practise bookmarked</button> <button onclick="run(Q.filter(q=>st(q.id)&&!st(q.id).ok),'Incorrect (revision)')">Revise incorrect</button>`;tree()}
+let cur=[],i=0,title="",SE={};
+function practice(c){const m=document.createElement("div");const qs=Q.filter(q=>q.sec==c);if(!qs.length){$("m").innerHTML=`<div class="card">No questions for ${c} in this build.</div>`;return}
+ const name=CH.flatMap(x=>x[2]).find(s=>s[0]==c)[1];$("m").innerHTML=`<h2>${c} ${name}</h2><div class="card">${qs.length} questions.<br><br><button class="p" onclick="run(Q.filter(q=>q.sec=='${c}'),'${c}')">All</button> <button onclick="run(Q.filter(q=>q.sec=='${c}'&&!st(q.id)),'${c} unanswered')">Unanswered</button> <button onclick="run(Q.filter(q=>q.sec=='${c}'&&st(q.id)&&!st(q.id).ok),'${c} incorrect')">Incorrect</button> <button onclick="run(Q.filter(q=>q.sec=='${c}'&&S.bm[q.id]),'${c} bookmarked')">Bookmarked</button> <button onclick="run(Q.filter(q=>q.sec=='${c}').sort(()=>Math.random()-.5),'${c} shuffled')">Shuffle</button></div>`}
+function mixed(){run(Q.slice().sort(()=>Math.random()-.5).slice(0,20),"Mixed")}
+function run(qs,t){if(!qs.length){alert("No questions match.");return}cur=qs;i=0;title=t;SE={};show()}
+function show(){const q=cur[i],pick=SE[q.id];
+ $("m").innerHTML=`<div class="mu">${title} · ${i+1}/${cur.length} · ${q.sec} · ${q.lo} · ${q.id}</div><div class="bar"><i style="width:${100*(i+1)/cur.length}%"></i></div>
+ <div class="card"><span class="tag">${q.df}</span><span class="tag">${q.k}</span><button onclick="bm('${q.id}')" style="float:right">${S.bm[q.id]?"★ Bookmarked":"☆ Bookmark"}</button>
+ <p><b>${q.q}</b></p>${q.o.map((x,k)=>`<button class="opt" ${pick!=null?"disabled":""} onclick="ans(${k})" id="o${k}">${"ABCD"[k]}. ${x.t}</button>`).join("")}<div id="fb"></div></div>
+ <button onclick="i=Math.max(0,i-1);show()">← Previous</button> <button class="p" onclick="if(i<cur.length-1){i++;show()}else{fin()}">${i<cur.length-1?"Next →":"Finish"}</button>`;
+ if(pick!=null)fb(q,pick,false)}
+function ans(k){const q=cur[i],ok=q.o[k].c,s=S.ans[q.id]||{n:0,h:[],t:[],w:0};SE[q.id]=k;S.ans[q.id]={n:s.n+1,ok,h:s.h.concat(k),t:(s.t||[]).concat(Date.now()),w:(s.w||0)+(ok?0:1),ever:!!(s.ever||ok),last:k};
+ S.log.push(`${new Date().toLocaleString()} – ${q.id} ${ok?"correct":"incorrect"}`);S.log=S.log.slice(-50);save();show();tree()}
+function fb(q,k,x){const ok=q.o[k].c,r=q.o.findIndex(y=>y.c);q.o.forEach((y,j)=>{const b=$("o"+j);if(j==r)b.classList.add("ok");else if(j==k)b.classList.add("no")});
+ $("fb").innerHTML=`<div style="margin-top:12px;padding:10px;border-radius:8px;background:var(--${ok?"okb":"nob"})"><b>${ok?"Correct":"Incorrect"}</b>${ok?"":` – the correct answer is ${"ABCD"[r]}.`}<p>${q.e}</p>${!ok&&q.d?`<p>${q.d}</p>`:""}${q.o.map((x,j)=>x.w?`<div class="mu">${"ABCD"[j]} ✗ ${x.w}</div>`:"").join("")}<div class="mu">Syllabus: section ${q.topic}, ${q.lo} (${q.k}). Attempts: ${att(q)} (${st(q.id).w||0} wrong). History: ${(st(q.id).h||[]).map(x=>"ABCD"[x]+(q.o[x].c?"✓":"✗")).join(" → ")}</div></div>`}
+function bm(id){S.bm[id]=!S.bm[id];if(!S.bm[id])delete S.bm[id];save();show()}
+$("q").onchange=e=>{const v=e.target.value.toLowerCase().trim();if(v.length<2)return;const r=Q.filter(q=>(q.q+q.e+q.lo+q.topic+q.o.map(o=>o.t).join()).toLowerCase().includes(v));
+ const sc=CH.flatMap(c=>c[2]).filter(s=>(s[0]+s[1]).toLowerCase().includes(v));if(sc.length&&!r.length){practice(sc[0][0]);return}if(r.length)run(r,"Search: "+v)}
+function exp(){const b=new Blob([JSON.stringify({app:"ctfl401",v:S.v,exported:new Date().toISOString(),state:S},null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ctfl-progress-backup.json";a.click()}
+function imp(f){if(!f)return;f.text().then(t=>{try{const j=JSON.parse(t);if(j.app!="ctfl401"||!j.state||typeof j.state.ans!="object"||typeof j.state.bm!="object"||j.state.ans===null||j.state.bm===null||(j.state.mock!==undefined&&!Array.isArray(j.state.mock)))throw 0;
+ const ids=new Set(Q.map(q=>q.id));for(const k in j.state.ans)if(!ids.has(k))delete j.state.ans[k];if(!confirm("Replace current progress with this backup?"))return;S=Object.assign(S,j.state);save();home()}catch(e){alert("Invalid backup file – nothing was changed.")}})}
+function rst(){if(confirm("Delete ALL saved progress? This cannot be undone.")){S={v:1,ans:{},bm:{},saved:null,theme:S.theme,log:[],mock:[]};save();home()}}
+function setup(){const ss=CH.flatMap(c=>c[2]);$("m").innerHTML=`<h2>Practice setup</h2><div class="card"><p>Scope <select id="c1"><option value="">All chapters</option>${CH.map(c=>`<option value="c${c[0]}">Chapter ${c[0]} – ${c[1]}</option>`).join("")}${ss.map(s=>`<option value="${s[0]}">${s[0]} ${s[1]}</option>`).join("")}</select></p><p>Status <select id="c2"><option value="">All</option><option value="u">Unanswered</option><option value="i">Incorrect (last attempt)</option><option value="b">Bookmarked</option><option value="ok">Correct</option></select> Difficulty <select id="c3"><option value="">Any</option><option>Easy</option><option>Medium</option><option>Difficult</option></select> K-level <select id="c4"><option value="">Any</option><option>K1</option><option>K2</option><option>K3</option></select></p><p>Questions <select id="c5">${[10,20,30,40,50].map(n=>`<option>${n}</option>`).join("")}<option value="0">All matching</option></select> <label><input type="checkbox" id="c6" checked> Shuffle</label></p><button class="p" onclick="go()">Start</button></div>`}
+function go(){const v=x=>$(x).value,sc=v("c1");let r=Q.filter(q=>!sc||(sc[0]=="c"?q.sec[0]==sc[1]:q.sec==sc));const f={u:q=>!st(q.id),i:q=>st(q.id)&&!st(q.id).ok,b:q=>S.bm[q.id],ok:q=>st(q.id)&&st(q.id).ok}[v("c2")];if(f)r=r.filter(f);if(v("c3"))r=r.filter(q=>q.df==v("c3"));if(v("c4"))r=r.filter(q=>q.k==v("c4"));if($("c6").checked)r=r.sort(()=>Math.random()-.5);const n=+v("c5");if(n)r=r.slice(0,n);run(r,"Custom")}
+function fin(){const by={};cur.forEach(q=>{const b=by[q.sec]=by[q.sec]||[0,0];if(SE[q.id]!=null){b[1]++;if(q.o[SE[q.id]].c)b[0]++}});const a=Object.values(by).reduce((x,b)=>x+b[1],0),c=Object.values(by).reduce((x,b)=>x+b[0],0);$("m").innerHTML=`<h2>Session complete</h2><div class="card"><div class="n">${c}/${cur.length}</div><div class="mu">${a} answered</div>${Object.entries(by).sort().map(([s,b])=>`<div>${s}: ${b[0]}/${b[1]}</div>`).join("")}</div><button onclick="home()">Dashboard</button>`;tree()}
+let M=null,MT=null;
+function mock(){M={q:Q.slice().sort(()=>Math.random()-.5).slice(0,40),a:{},r:{},i:0,end:Date.now()+36e5};clearInterval(MT);MT=setInterval(tick,1000);ms()}
+function tick(){if(!M||M.done){clearInterval(MT);return}const s=Math.max(0,Math.round((M.end-Date.now())/1e3)),e=$("tm");if(e)e.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(!s)msub(true)}
+function ms(){const q=M.q[M.i];$("m").innerHTML=`<div class="card"><b>Mock exam</b> <span id="tm" class="n" style="float:right"></span><div class="mu">${M.q.length} questions${M.q.length<40?" (the bank has fewer than 40 questions so far)":""}. Practice mock: no feedback; not verified against the official exam distribution.</div></div><div class="card"><div class="mu">Question ${M.i+1}/${M.q.length}</div><p><b>${q.q}</b></p>${q.o.map((x,k)=>`<button class="opt" style="${M.a[q.id]===k?"border-color:var(--ac);background:var(--bg)":""}" onclick="M.a['${q.id}']=${k};ms()">${"ABCD"[k]}. ${x.t}</button>`).join("")}<button onclick="M.r['${q.id}']=!M.r['${q.id}'];ms()">${M.r[q.id]?"⚑ Marked for review":"⚐ Mark for review"}</button> <button onclick="M.a['${q.id}']=undefined;ms()">Clear</button></div><div class="card">${M.q.map((z,j)=>`<button style="margin:2px;min-width:38px;${j==M.i?"outline:2px solid var(--ac);":""}${M.a[z.id]!=null?"background:var(--bg);":""}" onclick="M.i=${j};ms()">${j+1}${M.r[z.id]?"⚑":""}</button>`).join("")}<div class="mu">Unanswered: ${M.q.filter(z=>M.a[z.id]==null).length} · Marked: ${M.q.filter(z=>M.r[z.id]).length}</div></div><button onclick="M.i=Math.max(0,M.i-1);ms()">← Prev</button> <button onclick="M.i=Math.min(M.q.length-1,M.i+1);ms()">Next →</button> <button class="p" onclick="msub()">Submit exam</button>`;tick()}
+function msub(auto){const un=M.q.filter(z=>M.a[z.id]==null).length;if(!auto&&!confirm(un?`${un} question(s) unanswered. Submit now?`:"Submit the exam?"))return;M.done=true;clearInterval(MT);const items=M.q.map(z=>({id:z.id,p:M.a[z.id]==null?null:M.a[z.id],ok:M.a[z.id]!=null&&z.o[M.a[z.id]].c})),sc=items.filter(x=>x.ok).length,n=items.length,pct=Math.round(1e3*sc/n)/10,R={t:new Date().toISOString(),n,sc,pct,pass:pct>=65,un:items.filter(x=>x.p==null).length,items};S.mock.push(R);save();rs(R)}
+function rs(R){const by={},bc={};R.items.forEach(x=>{const q=Q.find(y=>y.id==x.id);[[by,q.sec],[bc,"Chapter "+q.sec[0]]].forEach(([o,k])=>{o[k]=o[k]||[0,0];o[k][1]++;if(x.ok)o[k][0]++})});const rev=R.items.filter(x=>!x.ok).map(x=>Q.find(y=>y.id==x.id));$("m").innerHTML=`<h2>Mock exam result</h2><div class="card"><div class="n">${R.sc}/${R.n} · ${R.pct}% · ${R.pass?"PASS":"FAIL"}</div><div>Correct ${R.sc} · Incorrect ${R.n-R.sc-R.un} · Unanswered ${R.un}</div><div class="mu">The 65% pass mark is an assumed practice setting. Verify against ISTQB "Exam Structures and Rules".</div></div><div class="card"><b>Chapter-wise</b>${Object.entries(bc).sort().map(([k,b])=>`<div>${k}: ${b[0]}/${b[1]}</div>`).join("")}<b>Subsection-wise</b>${Object.entries(by).sort().map(([k,b])=>`<div>${k}: ${b[0]}/${b[1]}</div>`).join("")}</div><div class="card"><b>Revise (${rev.length})</b>${rev.map(q=>`<div style="margin:6px 0">${q.id} (${q.topic}, ${q.lo}): ${q.q}<br><span class="mu">Answer: ${q.o.find(o=>o.c).t}</span></div>`).join("")}</div><button onclick="home()">Dashboard</button>`;tree()}
+const LOS="1.1.1:1 1.1.2:2 1.2.1:2 1.2.2:1 1.2.3:2 1.3.1:2 1.4.1:2 1.4.2:2 1.4.3:2 1.4.4:2 1.4.5:2 1.5.1:2 1.5.2:1 1.5.3:2 2.1.1:2 2.1.2:1 2.1.3:1 2.1.4:2 2.1.5:2 2.1.6:2 2.2.1:2 2.2.2:2 2.2.3:2 2.3.1:2 3.1.1:1 3.1.2:2 3.1.3:2 3.2.1:1 3.2.2:2 3.2.3:1 3.2.4:2 3.2.5:1 4.1.1:2 4.2.1:3 4.2.2:3 4.2.3:3 4.2.4:3 4.3.1:2 4.3.2:2 4.3.3:2 4.4.1:2 4.4.2:2 4.4.3:2 4.5.1:2 4.5.2:2 4.5.3:3 5.1.1:2 5.1.2:1 5.1.3:2 5.1.4:3 5.1.5:3 5.1.6:1 5.1.7:2 5.2.1:1 5.2.2:2 5.2.3:2 5.2.4:2 5.3.1:1 5.3.2:2 5.3.3:2 5.4.1:2 5.5.1:3 6.1.1:2 6.2.1:1";
+function val(){const e=[],nw=[],ids=new Set(),L={};LOS.split(" ").forEach(x=>{const[a,b]=x.split(":");L[a]=+b});const ss=CH.flatMap(c=>c[2]).map(s=>s[0]),w=Q.map(q=>new Set(q.q.toLowerCase().match(/[a-z0-9]+/g)));Q.forEach((q,a)=>{if(ids.has(q.id))e.push("Duplicate ID "+q.id);ids.add(q.id);if(!ss.includes(q.sec))e.push(q.id+": invalid subsection");const lo=q.lo.replace("FL-","");if(!(lo in L)||!lo.startsWith(q.sec+"."))e.push(q.id+": LO "+q.lo+" invalid for "+q.sec);else if("K"+L[lo]!=q.k)e.push(q.id+": K-level "+q.k+" differs from official K"+L[lo]);if(!["Easy","Medium","Difficult"].includes(q.df))e.push(q.id+": bad difficulty");if(q.o.length!=4||q.o.some(o=>!o.t.trim())||new Set(q.o.map(o=>o.t)).size!=4)e.push(q.id+": options invalid");if(q.o.filter(o=>o.c).length!=1)e.push(q.id+": need exactly one correct option");if(!q.e.trim())e.push(q.id+": empty explanation");if(q.o.some(o=>!o.c&&!o.w.trim()))nw.push(q.id);for(let b=a+1;b<Q.length;b++){const x=w[a],y=w[b],n=[...x].filter(t=>y.has(t)).length;if(n/(x.size+y.size-n)>.8)e.push("Near-duplicate: "+q.id+"/"+Q[b].id)}});if(nw.length)e.push(nw.length+" questions lack an explanation for each incorrect option (e.g. "+nw.slice(0,5).join(", ")+")");return e}
+function cov(){const e=val(),rows=CH.flatMap(c=>c[2]).map(([c,t])=>{const qs=Q.filter(q=>q.sec==c),n=x=>qs.filter(x).length;return`<tr><td>${c} ${t}</td><td style="color:var(--${qs.length>=20?"ok":"no"})">${qs.length} ${qs.length>=20?"PASS":"FAILED"}</td><td>${n(q=>q.k=="K1")}/${n(q=>q.k=="K2")}/${n(q=>q.k=="K3")}</td><td>${n(q=>q.df=="Easy")}/${n(q=>q.df=="Medium")}/${n(q=>q.df=="Difficult")}</td></tr>`}).join("");$("m").innerHTML=`<h2>Coverage &amp; validation</h2><div class="card">${Q.length} questions. Validation: ${e.length?e.length+" problem(s)":"no problems found"}.${e.map(x=>`<div class="mu">${x}</div>`).join("")}</div><div class="card" style="overflow:auto"><table cellpadding="6"><tr><th align="left">Subsection</th><th>Questions (min 20)</th><th>K1/K2/K3</th><th>E/M/D</th></tr>${rows}</table></div>`}
+home();
+</script></body></html>
